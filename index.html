@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d1a">
+  <title>Secret Message Encoder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-icon">⌘</span><span>cipher<span class="brand-light">lab</span></span></a>
+    <div class="top-status"><span class="status-dot"></span> LOCAL ENCRYPTION TOOL</div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow"><span></span> ASSEMBLY PROJECT · WEB EDITION</div>
+      <h1>Your messages.<br><span>Under your control.</span></h1>
+      <p class="hero-copy">Encrypt, decrypt and inspect text with a classic XOR + bit-rotation cipher. Try the crack mode to explore possible keys.</p>
+    </section>
+
+    <section class="workspace">
+      <div class="panel-heading">
+        <div><div class="section-kicker">01 / WORKSPACE</div><h2>Message console</h2></div>
+        <span class="local-tag">● RUNS IN YOUR BROWSER</span>
+      </div>
+
+      <div class="field-block">
+        <div class="field-label"><label for="message">PLAIN TEXT / INPUT</label><span id="charCount">0 / 100</span></div>
+        <textarea id="message" maxlength="100" placeholder="Type your secret message here..."></textarea>
+      </div>
+
+      <div class="controls-row">
+        <div class="key-control">
+          <label class="field-label" for="key">ENCRYPTION KEY <span>(0–255)</span></label>
+          <input id="key" type="number" min="0" max="255" value="25">
+        </div>
+        <div class="button-group">
+          <button class="btn btn-primary" id="encryptBtn">↗ Encrypt</button>
+          <button class="btn btn-secondary" id="decryptBtn">↙ Decrypt</button>
+        </div>
+      </div>
+
+      <div class="output-block">
+        <div class="output-head"><span class="field-label">ENCRYPTED OUTPUT <span>HEX FORMAT</span></span><button class="text-btn" id="copyBtn">Copy output</button></div>
+        <div class="output-box" id="output" aria-live="polite">Your encrypted result will appear here...</div>
+      </div>
+
+      <div class="tool-grid">
+        <button class="tool-card" id="hexBtn"><span class="tool-icon">▦</span><span><b>Show Hex</b><small>View stored cipher bytes</small></span><span class="arrow">↗</span></button>
+        <button class="tool-card" id="crackBtn"><span class="tool-icon">⌕</span><span><b>Crack Mode</b><small>Rank likely key candidates</small></span><span class="arrow">↗</span></button>
+      </div>
+      <div class="notice" id="notice" role="status">Ready. Enter a message and choose an action.</div>
+    </section>
+
+    <section class="results-section" id="crackSection" hidden>
+      <div class="panel-heading"><div><div class="section-kicker">02 / ANALYSIS</div><h2>Crack mode results</h2></div><span class="local-tag">256 KEYS TESTED</span></div>
+      <p class="results-intro">These are the three highest-scoring guesses based on printable English-like characters. The top result is a guess, not a guarantee.</p>
+      <div class="table-wrap"><table><thead><tr><th>RANK</th><th>KEY</th><th>SCORE</th><th>DECRYPTED GUESS</th></tr></thead><tbody id="crackResults"></tbody></table></div>
+      <div class="best-result" id="bestResult"></div>
+    </section>
+
+    <section class="how-section">
+      <div class="section-kicker">03 / HOW IT WORKS</div><h2>Two steps. One reversible cipher.</h2>
+      <div class="steps">
+        <article><span>01</span><h3>Encrypt</h3><p>Each character is XORed with your key, then rotated left by 3 bits (ROL).</p></article>
+        <article><span>02</span><h3>Decrypt</h3><p>The encrypted byte is rotated right by 3 bits (ROR), then XORed with the same key.</p></article>
+        <article><span>03</span><h3>Analyze</h3><p>Crack mode tests all 256 byte-sized keys and ranks results using a simple character score.</p></article>
+      </div>
+      <p class="disclaimer">Educational demonstration only. This simple cipher is not suitable for protecting sensitive or confidential information.</p>
+    </section>
+    <footer><span>⌘ cipherlab</span><span>Built as a web companion to a MASM Assembly project.</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
